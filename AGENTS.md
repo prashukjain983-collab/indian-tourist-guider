@@ -1,38 +1,9 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
+# Project instructions
 
-## What Lovable manages
-
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
-
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `add_connector` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-<!-- LOVABLE:END -->
-
-## Project rules
-
-- Accounts and saved data live in Lovable Cloud (Postgres with per-user RLS), not the user's local MySQL — a published website cannot reach a local database.
-- India and state maps are drawn in SVG from bundled GeoJSON, not a map tile provider — keeps the hand-drawn colorful look and works offline of map APIs.
-- All AI calls (city guide, trip plan, AI MILI chat) run server-side through the Lovable AI Gateway helpers in `src/lib/ai/`; the browser never sees keys.
-- AI MILI chat is one persisted conversation per user, stored as AI SDK UIMessages in `chat_messages` (text `message_id`, DB-generated UUID `id`).
-- Live ticket prices use TinyFish web agents through the connector gateway (`src/lib/live-fares*`), started async and polled from the client — runs take minutes, too long for one request.
+- Keep the app in TypeScript, React, and TanStack Start, preserving its English UI, features, and visual design.
+- Accounts, saved places, trip history, and chat history use the user's Supabase project and row-level security.
+- Keep server-only API keys in server environment variables. Browser code must never read or receive `GEMINI_API_KEY` or `TINYFISH_API_KEY`.
+- India and state maps use bundled GeoJSON rendered as SVG. Preserve the map data and generated route tree.
+- AI MILI city guides, trip plans, and chat use the Gemini API from server-side handlers. Live fares use TinyFish's direct async API and server-side polling.
+- Do not add or modify database migrations unless specifically requested.
+- Use the existing lint, test, and build scripts for validation.

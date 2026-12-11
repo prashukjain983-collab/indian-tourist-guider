@@ -16,8 +16,18 @@ export type FareTask = { url: string; goal: string; source: string };
 export function readableDate(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);
   const months = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ];
   return `${d} ${months[(m ?? 1) - 1]} ${y}`;
 }
@@ -84,7 +94,7 @@ export const FARE_SCHEMA = {
 export function normalizeFares(result: unknown): FareOption[] {
   const raw =
     result && typeof result === "object" && Array.isArray((result as { options?: unknown }).options)
-      ? ((result as { options: unknown[] }).options)
+      ? (result as { options: unknown[] }).options
       : [];
   const str = (v: unknown) => (typeof v === "string" ? v.trim().slice(0, 120) : "");
   return raw

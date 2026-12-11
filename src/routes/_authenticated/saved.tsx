@@ -43,7 +43,9 @@ function SavedPage() {
   useEffect(() => {
     supabase
       .from("saved_places")
-      .select("id, state_name, city_name, ai_info, created_at, kind, from_location, budget, transport_mode, trip_plan")
+      .select(
+        "id, state_name, city_name, ai_info, created_at, kind, from_location, budget, transport_mode, trip_plan",
+      )
       .order("created_at", { ascending: false })
       .then(({ data, error }) => {
         if (error) toast.error("Couldn't load your places.");
@@ -64,7 +66,9 @@ function SavedPage() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <h1 className="text-4xl font-semibold">My places</h1>
-      <p className="mt-1 text-muted-foreground">Cities and trips you saved, with AI MILI's travel notes and routes.</p>
+      <p className="mt-1 text-muted-foreground">
+        Cities and trips you saved, with AI MILI's travel notes and routes.
+      </p>
 
       {items === null ? (
         <div className="mt-10 flex justify-center">

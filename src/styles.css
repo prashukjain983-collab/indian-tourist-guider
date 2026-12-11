@@ -114,18 +114,20 @@
   --ring: oklch(0.86 0.15 200);
 
   /* Neon map palette */
-  --map-1: oklch(0.86 0.15 200);  /* cyan */
-  --map-2: oklch(0.72 0.24 350);  /* hot pink */
-  --map-3: oklch(0.88 0.21 128);  /* lime */
-  --map-4: oklch(0.84 0.17 85);   /* amber */
-  --map-5: oklch(0.7 0.2 260);    /* electric blue */
-  --map-6: oklch(0.75 0.19 45);   /* neon orange */
-  --map-7: oklch(0.86 0.16 165);  /* mint */
-  --map-8: oklch(0.7 0.25 320);   /* magenta */
+  --map-1: oklch(0.86 0.15 200); /* cyan */
+  --map-2: oklch(0.72 0.24 350); /* hot pink */
+  --map-3: oklch(0.88 0.21 128); /* lime */
+  --map-4: oklch(0.84 0.17 85); /* amber */
+  --map-5: oklch(0.7 0.2 260); /* electric blue */
+  --map-6: oklch(0.75 0.19 45); /* neon orange */
+  --map-7: oklch(0.86 0.16 165); /* mint */
+  --map-8: oklch(0.7 0.25 320); /* magenta */
   --map-stroke: oklch(0.95 0.02 250);
   --map-active: oklch(0.86 0.15 200);
 
-  --shadow-postcard: 0 0 0 1px oklch(0.86 0.15 200 / 0.12), 0 20px 50px -20px oklch(0 0 0 / 0.8), inset 0 1px 0 oklch(1 0 0 / 0.05);
+  --shadow-postcard:
+    0 0 0 1px oklch(0.86 0.15 200 / 0.12), 0 20px 50px -20px oklch(0 0 0 / 0.8),
+    inset 0 1px 0 oklch(1 0 0 / 0.05);
   --shadow-lift: 0 0 18px oklch(0.72 0.24 350 / 0.55), 0 0 42px oklch(0.72 0.24 350 / 0.25);
   --shadow-neon-cyan: 0 0 14px oklch(0.86 0.15 200 / 0.55), 0 0 36px oklch(0.86 0.15 200 / 0.25);
 
@@ -158,12 +160,19 @@
       radial-gradient(circle at 92% 85%, oklch(0.86 0.15 200 / 0.16), transparent 42%),
       linear-gradient(oklch(1 0 0 / 0.025) 1px, transparent 1px),
       linear-gradient(90deg, oklch(1 0 0 / 0.025) 1px, transparent 1px);
-    background-size: auto, auto, 44px 44px, 44px 44px;
+    background-size:
+      auto,
+      auto,
+      44px 44px,
+      44px 44px;
     background-attachment: fixed;
     color-scheme: dark;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: 0.005em;
   }
@@ -182,7 +191,11 @@
 }
 
 @utility stamp-border {
-  background-image: linear-gradient(135deg, oklch(0.72 0.24 350 / 0.35), oklch(0.86 0.15 200 / 0.35));
+  background-image: linear-gradient(
+    135deg,
+    oklch(0.72 0.24 350 / 0.35),
+    oklch(0.86 0.15 200 / 0.35)
+  );
 }
 
 /* Glowing neon text */
@@ -203,8 +216,20 @@
 }
 
 @keyframes neon-flicker {
-  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
-  20%, 24%, 55% { opacity: 0.55; }
+  0%,
+  18%,
+  22%,
+  25%,
+  53%,
+  57%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  24%,
+  55% {
+    opacity: 0.55;
+  }
 }
 
 @utility animate-flicker {
@@ -218,9 +243,14 @@
   stroke-linejoin: round;
   cursor: pointer;
   filter: drop-shadow(0 0 2px currentColor);
-  transition: fill-opacity 220ms ease, filter 220ms ease, opacity 450ms ease, stroke-width 220ms ease;
+  transition:
+    fill-opacity 220ms ease,
+    filter 220ms ease,
+    opacity 450ms ease,
+    stroke-width 220ms ease;
   outline: none;
-  &:hover, &:focus-visible {
+  &:hover,
+  &:focus-visible {
     fill-opacity: 0.6;
     stroke-width: 2;
     filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 14px currentColor);
@@ -241,8 +271,14 @@
 }
 
 @keyframes marker-pulse {
-  0% { transform: scale(0.6); opacity: 0.9; }
-  100% { transform: scale(2.2); opacity: 0; }
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
 }
 
 @utility map-marker-pulse {
@@ -258,10 +294,22 @@
 
 /* Region "draws itself" with a neon trace, then fills */
 @keyframes region-draw {
-  0% { stroke-dashoffset: 1; fill-opacity: 0; opacity: 0; }
-  10% { opacity: 1; }
-  70% { stroke-dashoffset: 0; fill-opacity: 0; }
-  100% { stroke-dashoffset: 0; fill-opacity: 0.22; }
+  0% {
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  70% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0.22;
+  }
 }
 
 @utility animate-region-draw {
@@ -270,9 +318,17 @@
 }
 
 @keyframes zoom-burst {
-  0% { opacity: 0; transform: scale(0.6); }
-  40% { opacity: 1; }
-  100% { opacity: 0; transform: scale(2.4); }
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
 }
 
 @utility animate-zoom-burst {
@@ -280,8 +336,16 @@
 }
 
 @keyframes page-enter {
-  from { opacity: 0; transform: scale(1.04); filter: blur(6px); }
-  to { opacity: 1; transform: scale(1); filter: blur(0); }
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
 }
 
 @utility animate-page-enter {
@@ -289,8 +353,14 @@
 }
 
 @keyframes map-pop {
-  from { opacity: 0; transform: scale(0.96) translateY(6px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 @utility animate-map-pop {
@@ -298,8 +368,13 @@
 }
 
 @keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 @utility animate-float-slow {
@@ -309,16 +384,49 @@
 /* AI answer typography */
 @utility prose-guide {
   line-height: 1.65;
-  & h1, & h2, & h3 { font-family: var(--font-display); color: var(--neon-cyan); text-shadow: 0 0 10px oklch(0.86 0.15 200 / 0.5); margin: 1.1em 0 0.4em; font-weight: 600; }
-  & h1 { font-size: 1.35rem; }
-  & h2 { font-size: 1.2rem; }
-  & h3 { font-size: 1.05rem; }
-  & p { margin: 0.5em 0; }
-  & ul, & ol { margin: 0.4em 0 0.8em; padding-left: 1.25rem; }
-  & ul { list-style: disc; }
-  & ol { list-style: decimal; }
-  & li { margin: 0.2em 0; }
-  & li::marker { color: var(--neon-pink); }
-  & strong { color: var(--color-ink); font-weight: 600; }
-  & > :first-child { margin-top: 0; }
+  & h1,
+  & h2,
+  & h3 {
+    font-family: var(--font-display);
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px oklch(0.86 0.15 200 / 0.5);
+    margin: 1.1em 0 0.4em;
+    font-weight: 600;
+  }
+  & h1 {
+    font-size: 1.35rem;
+  }
+  & h2 {
+    font-size: 1.2rem;
+  }
+  & h3 {
+    font-size: 1.05rem;
+  }
+  & p {
+    margin: 0.5em 0;
+  }
+  & ul,
+  & ol {
+    margin: 0.4em 0 0.8em;
+    padding-left: 1.25rem;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li {
+    margin: 0.2em 0;
+  }
+  & li::marker {
+    color: var(--neon-pink);
+  }
+  & strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  & > :first-child {
+    margin-top: 0;
+  }
 }

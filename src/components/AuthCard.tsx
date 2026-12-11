@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { z } from "zod";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -120,16 +118,15 @@ export function AuthCard() {
     toast.success("We've emailed you a link to reset your password.");
   }
 
-  async function handleOAuth(provider: "google" | "lovable") {
-    const result = await lovable.auth.signInWithOAuth(provider, {
-      redirect_uri: window.location.origin,
+  async function handleOAuth() {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: `${window.location.origin}/explore` },
     });
-    if (result.error) {
-      toast.error(result.error.message ?? "Sign-in failed");
+    if (error) {
+      toast.error(error.message || "Sign-in failed");
       return;
     }
-    if (result.redirected) return;
-    navigate({ to: "/explore" });
   }
 
   if (checkEmail) {
@@ -247,20 +244,10 @@ export function AuthCard() {
           variant="google"
           size="lg"
           className="w-full"
-          onClick={() => handleOAuth("google")}
+          onClick={() => handleOAuth()}
         >
           <GoogleLogo />
           Continue with Google
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="lg"
-          className="w-full"
-          onClick={() => handleOAuth("lovable")}
-        >
-          <LovableMark />
-          Continue with Lovable
         </Button>
       </div>
     </div>

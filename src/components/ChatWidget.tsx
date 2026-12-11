@@ -141,7 +141,13 @@ export function ChatWidget() {
           className="postcard animate-page-enter fixed bottom-20 left-5 z-50 flex h-[min(620px,calc(100vh-7rem))] w-[min(420px,calc(100vw-2.5rem))] flex-col overflow-hidden bg-popover"
         >
           <header className="flex items-center gap-3 border-b px-4 py-3">
-            <img src={miliAvatar} alt="AI MILI" width={36} height={36} className="size-9 rounded-full" />
+            <img
+              src={miliAvatar}
+              alt="AI MILI"
+              width={36}
+              height={36}
+              className="size-9 rounded-full"
+            />
             <div className="min-w-0 flex-1">
               <p className="neon-text font-display text-base leading-tight">AI MILI</p>
               <p className="truncate text-xs text-muted-foreground">
@@ -161,7 +167,15 @@ export function ChatWidget() {
             <ConversationContent className="gap-5 px-4">
               {messages.length === 0 ? (
                 <ConversationEmptyState
-                  icon={<img src={miliAvatar} alt="" width={64} height={64} className="size-16 rounded-full" />}
+                  icon={
+                    <img
+                      src={miliAvatar}
+                      alt=""
+                      width={64}
+                      height={64}
+                      className="size-16 rounded-full"
+                    />
+                  }
                   title="Namaste! I'm AI MILI"
                   description="Ask me about routes, budgets, trains, flights, food or anything about travelling in India."
                 >
@@ -227,7 +241,11 @@ export function ChatWidget() {
                 maxLength={4000}
               />
               <PromptInputFooter className="justify-end">
-                <PromptInputSubmit status={status} onStop={stop} disabled={!busy && !input.trim()} />
+                <PromptInputSubmit
+                  status={status}
+                  onStop={stop}
+                  disabled={!busy && !input.trim()}
+                />
               </PromptInputFooter>
             </PromptInput>
           </div>

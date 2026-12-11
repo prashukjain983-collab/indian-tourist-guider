@@ -1,26 +1,29 @@
 # Indian Tourist Guider
 
-convert it into website make ui interective start with login page whose data store in mysql and make map more interective if user click on any state it open state map and user select city give information from ai and ask user to save so save in there mysql data
+Explore India state by state, discover city guides, plan trips, check live fares, and save places with AI MILI.
 
-This project was built with [Lovable](https://lovable.dev).
+The app uses TypeScript, React, TanStack Start, Supabase Auth and Postgres, bundled GeoJSON maps, Google's Gemini API, and TinyFish's direct API.
 
-**Live app**: https://indian-tourist-guider.lovable.app
+## Run locally
 
-## Build with Lovable
+Use Node.js 22 or newer and npm:
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/1b597f3d-f8e4-4fd3-928e-ec380ebc8281).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```powershell
+npm.cmd install
+Copy-Item .env.example .env
+npm.cmd run dev
 ```
+
+Add your own values to `.env` before using authentication, AI MILI, or live fares. See [LOCAL_SETUP.md](LOCAL_SETUP.md) for Supabase setup, required environment variables, and available checks.
+
+## Scripts
+
+- `npm.cmd run dev` — start the development server
+- `npm.cmd run build` — create the production build
+- `npm.cmd run preview` — preview the production build
+- `npm.cmd run lint` — lint the project
+- `npm.cmd test` — run tests
+
+## Hosting
+
+TanStack Start API routes and server functions require an SSR-capable host. A static-only host such as GitHub Pages cannot run authentication-protected AI routes or live fare checks. Configure the server environment with the variables in `.env.example` when deploying.

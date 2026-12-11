@@ -17,7 +17,7 @@ const FARE_MODES: { id: FareMode; label: string; icon: React.ReactNode }[] = [
 ];
 
 const POLL_MS = 5000;
-const MAX_WAIT_MS = 4 * 60 * 1000;
+const MAX_WAIT_MS = 5 * 60 * 1000;
 
 function isoInDays(days: number) {
   const d = new Date();
@@ -87,7 +87,9 @@ export function LiveFares({ from, to, mode }: { from: string; to: string; mode: 
       const message = e instanceof Error ? e.message : "";
       setState({
         kind: "error",
-        message: message.includes("date") ? "Pick a date within the next 4 months." : "Couldn't check fares. Please try again.",
+        message: message.includes("date")
+          ? "Pick a date within the next 4 months."
+          : "Couldn't check fares. Please try again.",
       });
     }
   }
@@ -166,11 +168,18 @@ export function LiveFares({ from, to, mode }: { from: string; to: string; mode: 
         <div className="mt-4 animate-map-pop">
           <ul className="divide-y divide-border rounded-lg border bg-background/40">
             {state.options.map((o, i) => (
-              <li key={`${o.operator}-${i}`} className="flex items-center justify-between gap-3 px-3 py-2.5">
+              <li
+                key={`${o.operator}-${i}`}
+                className="flex items-center justify-between gap-3 px-3 py-2.5"
+              >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold">{o.operator}</p>
                   <p className="truncate text-xs text-muted-foreground">
-                    {[o.departure && o.arrival ? `${o.departure} → ${o.arrival}` : o.departure, o.duration, o.details]
+                    {[
+                      o.departure && o.arrival ? `${o.departure} → ${o.arrival}` : o.departure,
+                      o.duration,
+                      o.details,
+                    ]
                       .filter(Boolean)
                       .join(" · ")}
                   </p>
@@ -187,8 +196,8 @@ export function LiveFares({ from, to, mode }: { from: string; to: string; mode: 
             ))}
           </ul>
           <p className="mt-2 text-xs text-muted-foreground">
-            Prices from {state.source}, per person, checked just now. They can change — confirm on the
-            booking site.
+            Prices from {state.source}, per person, checked just now. They can change — confirm on
+            the booking site.
           </p>
         </div>
       )}

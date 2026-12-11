@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { jsonError, streamPlainAnswer, verifyUser } from "./gateway.server";
+import { getGeminiApiKey, jsonError, streamPlainAnswer, verifyUser } from "./gemini.server";
 
 export const tripSchema = z.object({
   state: z.string().trim().min(1).max(100),
@@ -22,13 +22,18 @@ const MODE_LABEL: Record<z.infer<typeof tripSchema>["mode"], string> = {
 
 export async function handleTripPlan(request: Request): Promise<Response> {
   const auth = await verifyUser(request);
-  if (!auth) return jsonError(401, "Please sign in again.");
+  if (auth instanceof Response) return auth;
 
   const parsed = tripSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return jsonError(400, "Please check your trip details.");
 
-  const apiKey = process.env["LOVABLE_API_KEY"];
-  if (!apiKey) return jsonError(500, "AI MILI is not set up yet.");
+  const apiKey = getGeminiApiKey();
+  if (!apiKey) {
+    return jsonError(
+      500,
+      "AI MILI is not configured. Set GEMINI_API_KEY in the server environment.",
+    );
+  }
 
   const t = parsed.data;
   const prompt = `Plan a complete trip for ${t.travellers} traveller(s) from ${t.from} to ${t.city}, ${t.state}, India.

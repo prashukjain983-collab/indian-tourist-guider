@@ -1,6 +1,6 @@
 # Roadmap
 
-- [x] Login page (name, email, password + Google + Lovable), accounts stored in Lovable Cloud
+- [x] Login page (name, email, password + Google), accounts stored in the user's Supabase project
 - [x] Interactive India map → state page with district map
 - [x] Pick a city → AI MILI travel guide → ask to save → saved in database
 - [x] My places page
