@@ -30,7 +30,7 @@ Create a Supabase project and run the SQL files in the Supabase SQL Editor in or
 1. `drizzle/migrations/0000_profiles_and_saved_places.sql`
 2. `drizzle/migrations/0001_trips_history_chat.sql`
 
-In Supabase Authentication settings, allow `http://localhost:3000` as a redirect URL. Email/password sign-in uses Supabase Auth. Google sign-in also requires enabling and configuring the Google provider in Supabase.
+Email/password sign-in uses Supabase Auth. For Google sign-in, enable **Authentication → Sign In / Providers → Google** in Supabase and enter the OAuth client ID and secret from Google Cloud. In Google Cloud, add the callback URL shown in the Supabase Google provider settings as an authorized redirect URI. Add `http://localhost:3000/**` to **Authentication → URL Configuration → Redirect URLs** in Supabase so the app can return to `/explore`.
 
 The project uses Supabase Postgres, not a local MySQL database.
 

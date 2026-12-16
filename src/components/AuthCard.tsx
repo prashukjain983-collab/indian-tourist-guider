@@ -13,6 +13,20 @@ const emailSchema = z.string().trim().email("Please enter a valid email").max(25
 const passwordSchema = z.string().min(6, "Password must be at least 6 characters").max(72);
 const nameSchema = z.string().trim().min(1, "Please enter your name").max(80);
 
+function getAuthErrorMessage(message: string) {
+  if (/unsupported provider|provider is not enabled/i.test(message)) {
+    return "Google sign-in is disabled in Supabase. Enable Google under Authentication → Sign In / Providers and configure its OAuth client credentials.";
+  }
+  if (/failed to fetch|networkerror|load failed/i.test(message)) {
+    return "Could not reach Supabase Auth. Check your internet connection and that the Supabase project is active and the VITE_SUPABASE_URL is correct.";
+  }
+  return message || "Authentication request failed. Please try again.";
+}
+
+function getAuthRequestErrorMessage(error: unknown) {
+  return getAuthErrorMessage(error instanceof Error ? error.message : "");
+}
+
 function GoogleLogo() {
   return (
     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" className="!size-[18px]">
@@ -58,13 +72,21 @@ export function AuthCard() {
       return;
     }
     setBusy(true);
-    const { error } = await supabase.auth.signInWithPassword({ email: em.data, password: pw.data });
-    setBusy(false);
-    if (error) {
-      toast.error(error.message);
-      return;
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: em.data,
+        password: pw.data,
+      });
+      if (error) {
+        toast.error(error.message);
+        return;
+      }
+      navigate({ to: "/explore" });
+    } catch (error) {
+      toast.error(getAuthRequestErrorMessage(error));
+    } finally {
+      setBusy(false);
     }
-    navigate({ to: "/explore" });
   }
 
   async function handleSignUp(e: React.FormEvent) {
@@ -85,20 +107,25 @@ export function AuthCard() {
       return;
     }
     setBusy(true);
-    const { data, error } = await supabase.auth.signUp({
-      email: em.data,
-      password: pw.data,
-      options: { emailRedirectTo: window.location.origin, data: { display_name: nm.data } },
-    });
-    setBusy(false);
-    if (error) {
-      toast.error(error.message);
-      return;
-    }
-    if (data.session) {
-      navigate({ to: "/explore" });
-    } else {
-      setCheckEmail(true);
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: em.data,
+        password: pw.data,
+        options: { emailRedirectTo: window.location.origin, data: { display_name: nm.data } },
+      });
+      if (error) {
+        toast.error(error.message);
+        return;
+      }
+      if (data.session) {
+        navigate({ to: "/explore" });
+      } else {
+        setCheckEmail(true);
+      }
+    } catch (error) {
+      toast.error(getAuthRequestErrorMessage(error));
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -108,24 +135,31 @@ export function AuthCard() {
       toast.error("Type your email above first, then tap “Forgot password”.");
       return;
     }
-    const { error } = await supabase.auth.resetPasswordForEmail(em.data, {
-      redirectTo: `${window.location.origin}/reset-password`,
-    });
-    if (error) {
-      toast.error(error.message);
-      return;
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(em.data, {
+        redirectTo: `${window.location.origin}/reset-password`,
+      });
+      if (error) {
+        toast.error(error.message);
+        return;
+      }
+      toast.success("We've emailed you a link to reset your password.");
+    } catch (error) {
+      toast.error(getAuthRequestErrorMessage(error));
     }
-    toast.success("We've emailed you a link to reset your password.");
   }
 
   async function handleOAuth() {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/explore` },
-    });
-    if (error) {
-      toast.error(error.message || "Sign-in failed");
-      return;
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/explore` },
+      });
+      if (error) {
+        toast.error(getAuthErrorMessage(error.message || "Sign-in failed"));
+      }
+    } catch (error) {
+      toast.error(getAuthRequestErrorMessage(error));
     }
   }
 
